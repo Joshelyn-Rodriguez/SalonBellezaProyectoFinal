@@ -1,0 +1,131 @@
+﻿@model SalonBelleza.Models.Cita
+
+@{
+    ViewData["Title"] = "Solicitar cita";
+}
+
+<div class="card shadow-sm border-0">
+    <div class="card-body">
+        <h1 class="mb-4">Solicitar cita</h1>
+
+        <form asp-action="Create" method="post">
+
+            <div asp-validation-summary="All"
+                 class="alert alert-danger">
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="ServicioId"
+                       class="form-label">
+                    Servicio
+                </label>
+
+                <select asp-for="ServicioId"
+                        asp-items="ViewBag.ServicioId"
+                        class="form-select">
+
+                    <option value="">
+                        Seleccione un servicio
+                    </option>
+                </select>
+
+                <span asp-validation-for="ServicioId"
+                      class="text-danger">
+                </span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="EmpleadoId"
+                       class="form-label">
+                    Colaborador
+                </label>
+
+                <select asp-for="EmpleadoId"
+                        asp-items="ViewBag.EmpleadoId"
+                        class="form-select">
+
+                    <option value="">
+                        Seleccione un colaborador
+                    </option>
+                </select>
+
+                <span asp-validation-for="EmpleadoId"
+                      class="text-danger">
+                </span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Fecha"
+                       class="form-label">
+                    Fecha
+                </label>
+
+                <input asp-for="Fecha"
+                       type="date"
+                       class="form-control" />
+
+                <span asp-validation-for="Fecha"
+                      class="text-danger">
+                </span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Hora"
+                       class="form-label">
+                    Hora
+                </label>
+
+                <div class="mb-3">
+                    <label asp-for="Hora"
+                           class="form-label">
+                        Horas disponibles
+                    </label>
+
+                    <select asp-for="Hora"
+                            asp-items="ViewBag.HorasDisponibles"
+                            class="form-select">
+                        <option value="">
+                            Seleccione una hora disponible
+                        </option>
+                    </select>
+
+                    <span asp-validation-for="Hora"
+                          class="text-danger">
+                    </span>
+                </div>
+
+                <span asp-validation-for="Hora"
+                      class="text-danger">
+                </span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Observaciones"
+                       class="form-label">
+                    Observaciones
+                </label>
+
+                <textarea asp-for="Observaciones"
+                          class="form-control"
+                          rows="3"></textarea>
+            </div>
+
+            <button type="submit"
+                    class="btn btn-primary">
+                Solicitar cita
+            </button>
+
+            <a asp-action="Index"
+               class="btn btn-secondary">
+                Cancelar
+            </a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync(
+            "_ValidationScriptsPartial");
+    }
+}

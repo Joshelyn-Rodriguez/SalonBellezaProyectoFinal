@@ -1,0 +1,291 @@
+﻿@using Microsoft.AspNetCore.Http
+@using SalonBelleza.Models
+
+@{
+    ViewData["Title"] ??= "SalonBelleza";
+
+    var usuarioId = Context.Session.GetInt32("UsuarioId");
+    var rolId = Context.Session.GetInt32("RolId");
+
+    var nombreUsuario =
+        Context.Session.GetString("NombreUsuario");
+
+    var nombreRol =
+        Context.Session.GetString("NombreRol");
+
+    bool estaLogueado = usuarioId.HasValue;
+
+    bool esAdmin =
+        rolId == Rol.Administrador;
+
+    bool esRecepcion =
+        rolId == Rol.Recepcion;
+
+    bool esColaborador =
+        rolId == Rol.Colaborador;
+
+    bool esCliente =
+        rolId == Rol.Cliente;
+}
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] - SalonBelleza</title>
+
+    <link rel="stylesheet"
+          href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <link rel="stylesheet"
+          href="~/css/site.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/SalonBelleza.styles.css"
+          asp-append-version="true" />
+</head>
+
+<body>
+
+    <div class="topbar">
+        <div class="container d-flex justify-content-between">
+            <span>Atención personalizada para cada cliente</span>
+            <span>Lunes a sábado · 9:00 a.m. - 7:00 p.m.</span>
+        </div>
+    </div>
+
+    <header>
+        <nav class="navbar navbar-expand-lg salon-navbar">
+            <div class="container">
+
+                <a class="navbar-brand salon-brand"
+                   asp-controller="Home"
+                   asp-action="Index">
+                    SalonBelleza
+                </a>
+
+                <button class="navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#menuPrincipal">
+
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse"
+                     id="menuPrincipal">
+
+                    <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-controller="Home"
+                               asp-action="Index">
+                                Inicio
+                            </a>
+                        </li>
+
+                        @if (estaLogueado)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link"
+                                   asp-controller="Servicio"
+                                   asp-action="Index">
+                                    Servicios
+                                </a>
+                            </li>
+                        }
+
+                        @if (esCliente)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link"
+                                   asp-controller="MisCitas"
+                                   asp-action="Index">
+                                    Mis citas
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link"
+                                   asp-controller="MisCitas"
+                                   asp-action="Create">
+                                    Agendar cita
+                                </a>
+                            </li>
+                        }
+
+                        @if (esAdmin ||
+                             esRecepcion ||
+                             esColaborador)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link"
+                                   asp-controller="Cliente"
+                                   asp-action="Index">
+                                    Clientes
+                                </a>
+                            </li>
+                        }
+
+                        @if (esAdmin)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link"
+                                   asp-controller="Empleado"
+                                   asp-action="Index">
+                                    Colaboradores
+                                </a>
+                            </li>
+                        }
+
+                        @if (esAdmin ||
+                             esRecepcion ||
+                             esColaborador)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link"
+                                   asp-controller="Cita"
+                                   asp-action="Index">
+                                    Citas
+                                </a>
+                            </li>
+                        }
+
+                        @if (esAdmin || esRecepcion)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link"
+                                   asp-controller="Venta"
+                                   asp-action="Index">
+                                    Ventas
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link"
+                                   asp-controller="Pago"
+                                   asp-action="Index">
+                                    Pagos
+                                </a>
+                            </li>
+                        }
+
+                        @if (esAdmin ||
+                             esRecepcion ||
+                             esColaborador)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link"
+                                   asp-controller="Recordatorio"
+                                   asp-action="Index">
+                                    Recordatorios
+                                </a>
+                            </li>
+                        }
+
+                        @if (esAdmin)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link"
+                                   asp-controller="Producto"
+                                   asp-action="Index">
+                                    Productos
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link"
+                                   asp-controller="MovimientoInventario"
+                                   asp-action="Index">
+                                    Inventario
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link"
+                                   asp-controller="Usuario"
+                                   asp-action="Index">
+                                    Usuarios
+                                </a>
+                            </li>
+                        }
+
+                    </ul>
+
+                    @if (!estaLogueado)
+                    {
+                        <a asp-controller="Login"
+                           asp-action="Index"
+                           class="btn btn-accent">
+                            Iniciar sesión
+                        </a>
+                    }
+                    else
+                    {
+                        <div class="usuario-menu">
+
+                            <span class="usuario-nombre">
+                                @nombreUsuario
+                                <small>(@nombreRol)</small>
+                            </span>
+
+                            <form asp-controller="Login"
+                                  asp-action="Logout"
+                                  method="post"
+                                  class="d-inline">
+
+                                <button type="submit"
+                                        class="btn btn-outline-light btn-sm">
+                                    Cerrar sesión
+                                </button>
+                            </form>
+                        </div>
+                    }
+
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        @RenderBody()
+    </main>
+
+    <footer class="salon-footer">
+        <div class="container text-center">
+            <p class="mb-1">
+                SalonBelleza
+            </p>
+
+            <small>
+                Sistema de administración para el salón
+            </small>
+
+            <div class="mt-3">
+                &copy; 2026 - SalonBelleza -
+                <a asp-controller="Home"
+                   asp-action="Privacy">
+                    Privacidad
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="~/js/site.js"
+            asp-append-version="true">
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

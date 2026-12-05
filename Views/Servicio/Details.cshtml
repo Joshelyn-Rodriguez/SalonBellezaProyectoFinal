@@ -1,0 +1,44 @@
+@model SalonBelleza.Models.Servicio
+
+@{
+    ViewData["Title"] = "Detalles del servicio";
+}
+
+<div class="card shadow-sm border-0">
+    <div class="card-body">
+        <h1 class="mb-4">Detalles del servicio</h1>
+
+        <dl class="row">
+            <dt class="col-sm-3">Nombre</dt>
+            <dd class="col-sm-9">
+                @Model.Nombre
+            </dd>
+
+            <dt class="col-sm-3">Descripción</dt>
+            <dd class="col-sm-9">
+                @Model.Descripcion
+            </dd>
+
+            <dt class="col-sm-3">Duración</dt>
+            <dd class="col-sm-9">
+                @Model.DuracionMinutos minutos
+            </dd>
+
+            <dt class="col-sm-3">Precio</dt>
+            <dd class="col-sm-9">
+                ₡ @Model.Precio.ToString("N2")
+            </dd>
+        </dl>
+
+        <a asp-action="Edit"
+           asp-route-id="@Model.ServicioId"
+           class="btn btn-primary">
+            Editar
+        </a>
+
+        <a asp-action="Index"
+           class="btn btn-secondary">
+            Volver a servicios
+        </a>
+    </div>
+</div>

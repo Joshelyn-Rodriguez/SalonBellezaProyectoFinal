@@ -1,0 +1,142 @@
+﻿@model SalonBelleza.Models.Usuario
+
+@{
+    ViewData["Title"] = "Editar usuario";
+}
+
+<div class="card shadow-sm border-0">
+    <div class="card-body">
+        <h1 class="mb-4">Editar usuario</h1>
+
+        <form asp-action="Edit" method="post">
+
+            <div asp-validation-summary="All"
+                 class="alert alert-danger">
+            </div>
+
+            <input type="hidden"
+                   name="id"
+                   value="@Model.UsuarioId" />
+
+            <input type="hidden"
+                   asp-for="UsuarioId" />
+
+            <div class="mb-3">
+                <label asp-for="NombreUsuario"
+                       class="form-label">
+                </label>
+
+                <input asp-for="NombreUsuario"
+                       class="form-control" />
+
+                <span asp-validation-for="NombreUsuario"
+                      class="text-danger">
+                </span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="NombreCompleto"
+                       class="form-label">
+                </label>
+
+                <input asp-for="NombreCompleto"
+                       class="form-control" />
+
+                <span asp-validation-for="NombreCompleto"
+                      class="text-danger">
+                </span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Correo"
+                       class="form-label">
+                </label>
+
+                <input asp-for="Correo"
+                       type="email"
+                       class="form-control" />
+
+                <span asp-validation-for="Correo"
+                      class="text-danger">
+                </span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">
+                    Nueva contraseña
+                </label>
+
+                <input type="password"
+                       name="password"
+                       class="form-control" />
+
+                <small class="text-muted">
+                    Déjela vacía para conservar la contraseña actual.
+                </small>
+
+                <span class="text-danger">
+                    @Html.ValidationMessage("password")
+                </span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="RolId"
+                       class="form-label">
+                    Rol
+                </label>
+
+                <select asp-for="RolId"
+                        asp-items="ViewBag.RolId"
+                        class="form-select">
+                </select>
+
+                <span asp-validation-for="RolId"
+                      class="text-danger">
+                </span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="ClienteId"
+                       class="form-label">
+                    Cliente relacionado
+                </label>
+
+                <select asp-for="ClienteId"
+                        asp-items="ViewBag.ClienteId"
+                        class="form-select">
+
+                    <option value="">
+                        No asociar a un cliente
+                    </option>
+                </select>
+            </div>
+
+            <div class="form-check mb-4">
+                <input asp-for="Activo"
+                       class="form-check-input" />
+
+                <label asp-for="Activo"
+                       class="form-check-label">
+                    Usuario activo
+                </label>
+            </div>
+
+            <button type="submit"
+                    class="btn btn-primary">
+                Guardar cambios
+            </button>
+
+            <a asp-action="Index"
+               class="btn btn-secondary">
+                Cancelar
+            </a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync(
+            "_ValidationScriptsPartial");
+    }
+}

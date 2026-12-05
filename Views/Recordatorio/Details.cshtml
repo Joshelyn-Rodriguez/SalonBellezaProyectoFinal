@@ -1,0 +1,54 @@
+@model SalonBelleza.Models.Recordatorio
+
+@{
+    ViewData["Title"] = "Detalles del recordatorio";
+}
+
+<div class="card shadow-sm border-0">
+    <div class="card-body">
+        <h1 class="mb-4">Detalles del recordatorio</h1>
+
+        <dl class="row">
+            <dt class="col-sm-3">Cita</dt>
+            <dd class="col-sm-9">
+                Cita #@Model.CitaId
+            </dd>
+
+            <dt class="col-sm-3">Cliente</dt>
+            <dd class="col-sm-9">
+                @Model.Cita?.Cliente?.NombreCompleto
+            </dd>
+
+            <dt class="col-sm-3">Servicio</dt>
+            <dd class="col-sm-9">
+                @Model.Cita?.Servicio?.Nombre
+            </dd>
+
+            <dt class="col-sm-3">Fecha de envío</dt>
+            <dd class="col-sm-9">
+                @Model.FechaEnvio.ToString("dd/MM/yyyy HH:mm")
+            </dd>
+
+            <dt class="col-sm-3">Mensaje</dt>
+            <dd class="col-sm-9">
+                @Model.Mensaje
+            </dd>
+
+            <dt class="col-sm-3">Estado</dt>
+            <dd class="col-sm-9">
+                @Model.Estado
+            </dd>
+        </dl>
+
+        <a asp-action="Edit"
+           asp-route-id="@Model.RecordatorioId"
+           class="btn btn-primary">
+            Editar
+        </a>
+
+        <a asp-action="Index"
+           class="btn btn-secondary">
+            Volver a recordatorios
+        </a>
+    </div>
+</div>

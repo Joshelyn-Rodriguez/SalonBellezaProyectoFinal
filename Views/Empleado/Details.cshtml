@@ -1,0 +1,39 @@
+@model SalonBelleza.Models.Empleado
+
+@{
+    ViewData["Title"] = "Detalles del empleado";
+}
+
+<div class="card shadow-sm border-0">
+    <div class="card-body">
+        <h1 class="mb-4">Detalles del empleado</h1>
+
+        <dl class="row">
+            <dt class="col-sm-3">Nombre completo</dt>
+            <dd class="col-sm-9">@Model.NombreCompleto</dd>
+
+            <dt class="col-sm-3">Identificación</dt>
+            <dd class="col-sm-9">@Model.Identificacion</dd>
+
+            <dt class="col-sm-3">Teléfono</dt>
+            <dd class="col-sm-9">@Model.Telefono</dd>
+
+            <dt class="col-sm-3">Correo</dt>
+            <dd class="col-sm-9">@Model.Correo</dd>
+
+            <dt class="col-sm-3">Puesto</dt>
+            <dd class="col-sm-9">@Model.Puesto</dd>
+        </dl>
+
+        <a asp-action="Edit"
+           asp-route-id="@Model.EmpleadoId"
+           class="btn btn-primary">
+            Editar
+        </a>
+
+        <a asp-action="Index"
+           class="btn btn-secondary">
+            Volver a empleados
+        </a>
+    </div>
+</div>

@@ -1,0 +1,72 @@
+@model SalonBelleza.Models.Recordatorio
+
+@{
+    ViewData["Title"] = "Registrar recordatorio";
+}
+
+<div class="card shadow-sm border-0">
+    <div class="card-body">
+        <h1 class="mb-4">Registrar recordatorio</h1>
+
+        <form asp-action="Create" method="post">
+            <div asp-validation-summary="ModelOnly"
+                 class="alert alert-danger"></div>
+
+            <div class="mb-3">
+                <label asp-for="CitaId" class="form-label">
+                    Cita
+                </label>
+
+                <select asp-for="CitaId"
+                        class="form-select"
+                        asp-items="ViewBag.CitaId">
+                    <option value="">Seleccione una cita</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="FechaEnvio" class="form-label">
+                    Fecha de envío
+                </label>
+
+                <input asp-for="FechaEnvio"
+                       type="datetime-local"
+                       class="form-control" />
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Mensaje" class="form-label">
+                    Mensaje
+                </label>
+
+                <textarea asp-for="Mensaje"
+                          class="form-control"
+                          rows="3"></textarea>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Estado" class="form-label">
+                    Estado
+                </label>
+
+                <select asp-for="Estado"
+                        class="form-select">
+                    <option value="">Seleccione</option>
+                    <option value="Pendiente">Pendiente</option>
+                    <option value="Enviado">Enviado</option>
+                    <option value="Cancelado">Cancelado</option>
+                </select>
+            </div>
+
+            <button type="submit"
+                    class="btn btn-primary">
+                Guardar recordatorio
+            </button>
+
+            <a asp-action="Index"
+               class="btn btn-secondary">
+                Cancelar
+            </a>
+        </form>
+    </div>
+</div>

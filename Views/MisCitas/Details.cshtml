@@ -1,0 +1,50 @@
+﻿@model SalonBelleza.Models.Cita
+
+@{
+    ViewData["Title"] = "Detalle de cita";
+}
+
+<div class="card shadow-sm border-0">
+    <div class="card-body">
+        <h1>Detalle de cita</h1>
+
+        <hr />
+
+        <dl class="row">
+            <dt class="col-sm-4">Fecha</dt>
+            <dd class="col-sm-8">
+                @Model.Fecha.ToString("dd/MM/yyyy")
+            </dd>
+
+            <dt class="col-sm-4">Hora</dt>
+            <dd class="col-sm-8">
+                @Model.Hora.ToString(@"hh\:mm")
+            </dd>
+
+            <dt class="col-sm-4">Servicio</dt>
+            <dd class="col-sm-8">
+                @Model.Servicio?.Nombre
+            </dd>
+
+            <dt class="col-sm-4">Colaborador</dt>
+            <dd class="col-sm-8">
+                @Model.Empleado?.NombreCompleto
+            </dd>
+
+            <dt class="col-sm-4">Estado</dt>
+            <dd class="col-sm-8">
+                @Model.Estado
+            </dd>
+
+            <dt class="col-sm-4">Observaciones</dt>
+            <dd class="col-sm-8">
+                @(Model.Observaciones ?? "Sin observaciones")
+            </dd>
+        </dl>
+
+        <a asp-action="Index"
+           class="btn btn-secondary">
+            Volver
+        </a>
+    </div>
+</div>

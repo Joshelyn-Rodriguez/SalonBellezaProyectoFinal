@@ -1,0 +1,109 @@
+﻿@model SalonBelleza.Models.DetalleVenta
+
+@{
+    ViewData["Title"] = "Agregar detalle de venta";
+}
+
+<div class="card shadow-sm border-0">
+    <div class="card-body">
+        <h1 class="mb-4">Agregar detalle de venta</h1>
+
+        <form asp-action="Create" method="post">
+
+            <div asp-validation-summary="ModelOnly"
+                 class="alert alert-danger">
+            </div>
+
+            <input type="hidden" asp-for="VentaId" />
+
+            <div class="mb-3">
+                <label class="form-label">
+                    Venta seleccionada
+                </label>
+
+                <input class="form-control"
+                       value="Venta #@Model.VentaId"
+                       readonly />
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="ProductoId" class="form-label">
+                    Producto
+                </label>
+
+                <select asp-for="ProductoId"
+                        class="form-select"
+                        asp-items="ViewBag.ProductoId">
+
+                    <option value="">
+                        Seleccione un producto
+                    </option>
+                </select>
+
+                <span asp-validation-for="ProductoId"
+                      class="text-danger">
+                </span>
+            </div>
+
+            <div class="text-center my-3">
+                <strong>O seleccione un servicio</strong>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="ServicioId" class="form-label">
+                    Servicio
+                </label>
+
+                <select asp-for="ServicioId"
+                        class="form-select"
+                        asp-items="ViewBag.ServicioId">
+
+                    <option value="">
+                        Seleccione un servicio
+                    </option>
+                </select>
+
+                <span asp-validation-for="ServicioId"
+                      class="text-danger">
+                </span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Cantidad" class="form-label">
+                    Cantidad
+                </label>
+
+                <input asp-for="Cantidad"
+                       type="number"
+                       min="1"
+                       class="form-control" />
+
+                <span asp-validation-for="Cantidad"
+                      class="text-danger">
+                </span>
+            </div>
+
+            <div class="alert alert-info">
+                El precio y el subtotal se calcularán automáticamente.
+            </div>
+
+            <button type="submit"
+                    class="btn btn-primary">
+                Guardar detalle
+            </button>
+
+            <a asp-controller="Venta"
+               asp-action="Details"
+               asp-route-id="@Model.VentaId"
+               class="btn btn-secondary">
+                Cancelar
+            </a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

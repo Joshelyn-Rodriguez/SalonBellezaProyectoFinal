@@ -1,0 +1,229 @@
+﻿@using Microsoft.AspNetCore.Http
+@using SalonBelleza.Models
+
+@{
+    ViewData["Title"] = "Inicio";
+}
+
+<section class="inicio-hero">
+    <div class="container">
+        <div class="row align-items-center">
+
+            <div class="col-lg-7">
+                <div class="inicio-etiqueta">
+                    Bienvenida a SalonBelleza
+                </div>
+
+                <h1>
+                    Cuidado, estilo y confianza en un solo lugar.
+                </h1>
+
+                <p>
+                    Administra tus clientes, servicios, citas, ventas
+                    e inventario de una manera sencilla y organizada.
+                </p>
+
+                <div class="mt-4">
+                    @{
+                        var usuarioId = Context.Session.GetInt32("UsuarioId");
+                        var rolId = Context.Session.GetInt32("RolId");
+                    }
+
+                    @if (rolId == Rol.Cliente)
+                    {
+                        <a asp-controller="MisCitas"
+                           asp-action="Create"
+                           class="btn btn-accent me-2">
+                            Agendar una cita
+                        </a>
+                    }
+                    else if (usuarioId.HasValue)
+                    {
+                        <a asp-controller="Cita"
+                           asp-action="Create"
+                           class="btn btn-accent me-2">
+                            Agendar una cita
+                        </a>
+                    }
+                    else
+                    {
+                        <a asp-controller="Login"
+                           asp-action="Index"
+                           class="btn btn-accent me-2">
+                            Iniciar sesión
+                        </a>
+                    }
+
+                    <a asp-controller="Servicio"
+                       asp-action="Index"
+                       class="btn hero-boton-secundario">
+                        Ver servicios
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-lg-4 offset-lg-1">
+                <div class="horario-card">
+                    <h3>Un espacio para sentirte bien</h3>
+
+                    <p>
+                        Registra cada detalle de la atención que brindas
+                        a tus clientes.
+                    </p>
+
+                    <hr />
+
+                    <p>
+                        <strong>Horario:</strong><br />
+                        Lunes a sábado
+                    </p>
+
+                    <p class="mb-0">
+                        <strong>Atención:</strong><br />
+                        9:00 a.m. - 7:00 p.m.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="seccion seccion-clara">
+    <div class="container">
+
+        <h2 class="seccion-titulo text-center">
+            Nuestros servicios
+        </h2>
+
+        <p class="seccion-subtitulo text-center">
+            Consulta y administra los servicios disponibles en el salón.
+        </p>
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+                <div class="servicio-card">
+                    <div class="servicio-numero">01</div>
+
+                    <h3>Cuidado del cabello</h3>
+
+                    <p>
+                        Registra cortes, tratamientos y otros servicios
+                        relacionados con el cabello.
+                    </p>
+
+                    <a asp-controller="Servicio"
+                       asp-action="Index"
+                       class="btn btn-outline-dark">
+                        Ver servicios
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="servicio-card">
+                    <div class="servicio-numero">02</div>
+
+                    <h3>Atención personalizada</h3>
+
+                    <p>
+                        Lleva el control de tus clientes y consulta
+                        fácilmente su información.
+                    </p>
+
+                    <a asp-controller="Cliente"
+                       asp-action="Index"
+                       class="btn btn-outline-dark">
+                        Ver clientes
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="servicio-card">
+                    <div class="servicio-numero">03</div>
+
+                    <h3>Agenda organizada</h3>
+
+                    <p>
+                        Registra las citas del salón y evita cruces
+                        de horarios entre los empleados.
+                    </p>
+
+                    <a asp-controller="Cita"
+                       asp-action="Index"
+                       class="btn btn-outline-dark">
+                        Ver citas
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="seccion">
+    <div class="container">
+
+        <h2 class="seccion-titulo">
+            Administración del salón
+        </h2>
+
+        <p class="seccion-subtitulo">
+            Accesos rápidos a las funciones principales del sistema.
+        </p>
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+                <div class="acceso-card">
+                    <h3>Ventas</h3>
+
+                    <p>
+                        Registra ventas, productos, servicios y pagos.
+                    </p>
+
+                    <a asp-controller="Venta"
+                       asp-action="Index"
+                       class="btn btn-outline-light">
+                        Administrar ventas
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="acceso-card">
+                    <h3>Productos</h3>
+
+                    <p>
+                        Controla los productos disponibles y sus existencias.
+                    </p>
+
+                    <a asp-controller="Producto"
+                       asp-action="Index"
+                       class="btn btn-outline-light">
+                        Administrar productos
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="acceso-card">
+                    <h3>Inventario</h3>
+
+                    <p>
+                        Registra entradas y salidas de productos.
+                    </p>
+
+                    <a asp-controller="MovimientoInventario"
+                       asp-action="Index"
+                       class="btn btn-outline-light">
+                        Ver inventario
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>

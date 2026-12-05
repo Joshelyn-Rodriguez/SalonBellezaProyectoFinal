@@ -1,0 +1,88 @@
+@model SalonBelleza.Models.MovimientoInventario
+
+@{
+    ViewData["Title"] = "Editar movimiento";
+}
+
+<div class="card shadow-sm border-0">
+    <div class="card-body">
+        <h1 class="mb-4">Editar movimiento</h1>
+
+        <form asp-action="Edit" method="post">
+            <div asp-validation-summary="ModelOnly"
+                 class="alert alert-danger"></div>
+
+            <input type="hidden"
+                   name="id"
+                   value="@Model.MovimientoInventarioId" />
+
+            <input type="hidden"
+                   asp-for="MovimientoInventarioId" />
+
+            <div class="mb-3">
+                <label asp-for="ProductoId" class="form-label">
+                    Producto
+                </label>
+
+                <select asp-for="ProductoId"
+                        class="form-select"
+                        asp-items="ViewBag.ProductoId">
+                    <option value="">Seleccione un producto</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="TipoMovimiento" class="form-label">
+                    Tipo de movimiento
+                </label>
+
+                <select asp-for="TipoMovimiento"
+                        class="form-select">
+                    <option value="Entrada">Entrada</option>
+                    <option value="Salida">Salida</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Cantidad" class="form-label">
+                    Cantidad
+                </label>
+
+                <input asp-for="Cantidad"
+                       type="number"
+                       min="1"
+                       class="form-control" />
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Fecha" class="form-label">
+                    Fecha
+                </label>
+
+                <input asp-for="Fecha"
+                       type="datetime-local"
+                       class="form-control" />
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Detalle" class="form-label">
+                    Detalle
+                </label>
+
+                <textarea asp-for="Detalle"
+                          class="form-control"
+                          rows="3"></textarea>
+            </div>
+
+            <button type="submit"
+                    class="btn btn-primary">
+                Guardar cambios
+            </button>
+
+            <a asp-action="Index"
+               class="btn btn-secondary">
+                Cancelar
+            </a>
+        </form>
+    </div>
+</div>

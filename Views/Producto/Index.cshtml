@@ -1,0 +1,124 @@
+@model IEnumerable<SalonBelleza.Models.Producto>
+
+@{
+    ViewData["Title"] = "Productos";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1>Productos</h1>
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger">
+                @TempData["Error"]
+            </div>
+        }
+
+        @if (TempData["Mensaje"] != null)
+        {
+            <div class="alert alert-success">
+                @TempData["Mensaje"]
+            </div>
+        }
+        <p class="text-muted">
+            Administración de productos del salón.
+        </p>
+    </div>
+
+    <a asp-action="Create"
+       class="btn btn-primary">
+        Registrar producto
+    </a>
+</div>
+
+<form asp-action="Index"
+      method="get"
+      class="row g-2 mb-4">
+
+    <div class="col-md-8">
+        <input name="buscar"
+               value="@ViewBag.Buscar"
+               class="form-control"
+               placeholder="Buscar producto" />
+    </div>
+
+    <div class="col-md-2">
+        <button type="submit"
+                class="btn btn-primary w-100">
+            Buscar
+        </button>
+    </div>
+
+    <div class="col-md-2">
+        <a asp-action="Index"
+           class="btn btn-secondary w-100">
+            Limpiar
+        </a>
+    </div>
+</form>
+
+<div class="card shadow-sm border-0">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Descripción</th>
+                        <th>Precio de compra</th>
+                        <th>Precio de venta</th>
+                        <th>Existencias</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var producto in Model)
+                    {
+                        <tr>
+                            <td>@producto.Nombre</td>
+                            <td>@producto.Descripcion</td>
+                            <td>₡ @producto.PrecioCompra.ToString("N2")</td>
+                            <td>₡ @producto.PrecioVenta.ToString("N2")</td>
+
+                            <td>
+                                @if (producto.CantidadDisponible <= 5)
+                                {
+                                    <span class="badge bg-danger">
+                                        @producto.CantidadDisponible
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-success">
+                                        @producto.CantidadDisponible
+                                    </span>
+                                }
+                            </td>
+
+                            <td>
+                                <a asp-action="Edit"
+                                   asp-route-id="@producto.ProductoId"
+                                   class="btn btn-sm btn-outline-primary">
+                                    Editar
+                                </a>
+
+                                <a asp-action="Details"
+                                   asp-route-id="@producto.ProductoId"
+                                   class="btn btn-sm btn-outline-secondary">
+                                    Detalles
+                                </a>
+
+                                <a asp-action="Delete"
+                                   asp-route-id="@producto.ProductoId"
+                                   class="btn btn-sm btn-outline-danger">
+                                    Eliminar
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

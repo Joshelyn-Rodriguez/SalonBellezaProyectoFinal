@@ -1,0 +1,45 @@
+@model SalonBelleza.Models.Producto
+
+@{
+    ViewData["Title"] = "Detalles del producto";
+}
+
+<div class="card shadow-sm border-0">
+    <div class="card-body">
+        <h1 class="mb-4">Detalles del producto</h1>
+
+        <dl class="row">
+            <dt class="col-sm-3">Nombre</dt>
+            <dd class="col-sm-9">@Model.Nombre</dd>
+
+            <dt class="col-sm-3">Descripción</dt>
+            <dd class="col-sm-9">@Model.Descripcion</dd>
+
+            <dt class="col-sm-3">Precio de compra</dt>
+            <dd class="col-sm-9">
+                ₡ @Model.PrecioCompra.ToString("N2")
+            </dd>
+
+            <dt class="col-sm-3">Precio de venta</dt>
+            <dd class="col-sm-9">
+                ₡ @Model.PrecioVenta.ToString("N2")
+            </dd>
+
+            <dt class="col-sm-3">Existencias</dt>
+            <dd class="col-sm-9">
+                @Model.CantidadDisponible
+            </dd>
+        </dl>
+
+        <a asp-action="Edit"
+           asp-route-id="@Model.ProductoId"
+           class="btn btn-primary">
+            Editar
+        </a>
+
+        <a asp-action="Index"
+           class="btn btn-secondary">
+            Volver a productos
+        </a>
+    </div>
+</div>

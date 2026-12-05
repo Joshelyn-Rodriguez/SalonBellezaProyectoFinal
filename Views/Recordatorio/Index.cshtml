@@ -1,0 +1,120 @@
+@model IEnumerable<SalonBelleza.Models.Recordatorio>
+
+@{
+    ViewData["Title"] = "Recordatorios";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1>Recordatorios</h1>
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger">
+                @TempData["Error"]
+            </div>
+        }
+
+        @if (TempData["Mensaje"] != null)
+        {
+            <div class="alert alert-success">
+                @TempData["Mensaje"]
+            </div>
+        }
+        <p class="text-muted">
+            Seguimiento de recordatorios de las citas.
+        </p>
+    </div>
+
+    <a asp-action="Create"
+       class="btn btn-primary">
+        Registrar recordatorio
+    </a>
+</div>
+
+<div class="card shadow-sm border-0">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>Cita</th>
+                        <th>Cliente</th>
+                        <th>Servicio</th>
+                        <th>Fecha de envío</th>
+                        <th>Mensaje</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var recordatorio in Model)
+                    {
+                        <tr>
+                            <td>
+                                Cita #@recordatorio.CitaId
+                            </td>
+
+                            <td>
+                                @recordatorio.Cita?.Cliente?.NombreCompleto
+                            </td>
+
+                            <td>
+                                @recordatorio.Cita?.Servicio?.Nombre
+                            </td>
+
+                            <td>
+                                @recordatorio.FechaEnvio.ToString("dd/MM/yyyy HH:mm")
+                            </td>
+
+                            <td>
+                                @recordatorio.Mensaje
+                            </td>
+
+                            <td>
+                                @if (recordatorio.Estado == "Enviado")
+                                {
+                                    <span class="badge bg-success">
+                                        Enviado
+                                    </span>
+                                }
+                                else if (recordatorio.Estado == "Cancelado")
+                                {
+                                    <span class="badge bg-danger">
+                                        Cancelado
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-warning text-dark">
+                                        @recordatorio.Estado
+                                    </span>
+                                }
+                            </td>
+
+                            <td>
+                                <a asp-action="Edit"
+                                   asp-route-id="@recordatorio.RecordatorioId"
+                                   class="btn btn-sm btn-outline-primary">
+                                    Editar
+                                </a>
+
+                                <a asp-action="Details"
+                                   asp-route-id="@recordatorio.RecordatorioId"
+                                   class="btn btn-sm btn-outline-secondary">
+                                    Detalles
+                                </a>
+
+                                <a asp-action="Delete"
+                                   asp-route-id="@recordatorio.RecordatorioId"
+                                   class="btn btn-sm btn-outline-danger">
+                                    Eliminar
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

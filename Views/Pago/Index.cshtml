@@ -1,0 +1,92 @@
+@model IEnumerable<SalonBelleza.Models.Pago>
+
+@{
+    ViewData["Title"] = "Pagos";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1>Pagos</h1>
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger">
+                @TempData["Error"]
+            </div>
+        }
+
+        @if (TempData["Mensaje"] != null)
+        {
+            <div class="alert alert-success">
+                @TempData["Mensaje"]
+            </div>
+        }
+        <p class="text-muted">
+            Registro de pagos realizados por los clientes.
+        </p>
+    </div>
+
+    <a asp-action="Create"
+       class="btn btn-primary">
+        Registrar pago
+    </a>
+</div>
+
+<div class="card shadow-sm border-0">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>Venta</th>
+                        <th>Monto</th>
+                        <th>Fecha</th>
+                        <th>Método</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var pago in Model)
+                    {
+                        <tr>
+                            <td>Venta #@pago.VentaId</td>
+
+                            <td>
+                                ₡ @pago.Monto.ToString("N2")
+                            </td>
+
+                            <td>
+                                @pago.Fecha.ToString("dd/MM/yyyy")
+                            </td>
+
+                            <td>@pago.MetodoPago</td>
+
+                            <td>@pago.Estado</td>
+
+                            <td>
+                                <a asp-action="Edit"
+                                   asp-route-id="@pago.PagoId"
+                                   class="btn btn-sm btn-outline-primary">
+                                    Editar
+                                </a>
+
+                                <a asp-action="Details"
+                                   asp-route-id="@pago.PagoId"
+                                   class="btn btn-sm btn-outline-secondary">
+                                    Detalles
+                                </a>
+
+                                <a asp-action="Delete"
+                                   asp-route-id="@pago.PagoId"
+                                   class="btn btn-sm btn-outline-danger">
+                                    Eliminar
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

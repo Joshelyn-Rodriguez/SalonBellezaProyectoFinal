@@ -1,0 +1,448 @@
+:root {
+    --negro: #151515;
+    --cafe: #2b211d;
+    --beige: #c9a36a;
+    --crema: #f6f3ee;
+    --oliva: #68715a;
+    --gris: #6d6863;
+}
+
+html {
+    font-size: 14px;
+    min-height: 100%;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--crema);
+    color: var(--negro);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+main {
+    min-height: calc(100vh - 190px);
+}
+
+/* Barra superior */
+
+.topbar {
+    padding: 8px 0;
+    background-color: var(--negro);
+    color: #ddd4c8;
+    font-size: 0.78rem;
+    letter-spacing: 0.2px;
+}
+
+/* Menú principal */
+
+.salon-navbar {
+    padding: 17px 0;
+    background-color: var(--cafe);
+}
+
+.salon-brand {
+    color: white !important;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.7rem;
+    letter-spacing: 1px;
+}
+
+.salon-navbar .nav-link {
+    margin: 0 6px;
+    color: #eee7df !important;
+    font-size: 0.92rem;
+}
+
+    .salon-navbar .nav-link:hover {
+        color: var(--beige) !important;
+    }
+
+.salon-navbar .usuario-nombre {
+    color: white !important;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+    .salon-navbar .usuario-nombre small {
+        display: block;
+        color: var(--beige) !important;
+        font-size: 0.75rem;
+        font-weight: normal;
+    }
+
+.usuario-menu {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Botones */
+
+.btn-accent {
+    padding: 9px 18px;
+    border: 1px solid var(--beige);
+    background-color: var(--beige);
+    color: var(--negro);
+    font-weight: 600;
+}
+
+    .btn-accent:hover {
+        border-color: #dfbf8d;
+        background-color: #dfbf8d;
+        color: var(--negro);
+    }
+
+.btn-primary {
+    border-color: var(--oliva);
+    background-color: var(--oliva);
+}
+
+    .btn-primary:hover {
+        border-color: #535c47;
+        background-color: #535c47;
+    }
+
+.navbar-toggler {
+    border-color: #ddd4c8;
+}
+
+.navbar-toggler-icon {
+    filter: invert(1);
+}
+
+/* Página de inicio */
+
+.inicio-hero {
+    padding: 90px 0;
+    background: linear-gradient( rgba(21, 21, 21, 0.88), rgba(43, 33, 29, 0.92) ), linear-gradient(120deg, #5d4a3b, #151515);
+    color: white;
+}
+
+.inicio-etiqueta {
+    margin-bottom: 18px;
+    color: var(--beige);
+    font-size: 0.78rem;
+    font-weight: bold;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.inicio-hero h1 {
+    max-width: 650px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 3.6rem;
+    font-weight: normal;
+    line-height: 1.08;
+}
+
+.inicio-hero p {
+    max-width: 580px;
+    margin-top: 22px;
+    color: #e3dcd3;
+    font-size: 1.08rem;
+    line-height: 1.7;
+}
+
+.hero-boton-secundario {
+    border: 1px solid #ded4c7;
+    color: white;
+}
+
+    .hero-boton-secundario:hover {
+        background-color: white;
+        color: var(--negro);
+    }
+
+.horario-card {
+    padding: 30px;
+    border: 1px solid rgba(201, 163, 106, 0.6);
+    background-color: rgba(0, 0, 0, 0.25);
+}
+
+    .horario-card h3 {
+        color: var(--beige);
+        font-family: Georgia, "Times New Roman", serif;
+    }
+
+    .horario-card p {
+        margin-bottom: 10px;
+        font-size: 0.95rem;
+    }
+
+/* Secciones */
+
+.seccion {
+    padding: 70px 0;
+}
+
+.seccion-clara {
+    background-color: white;
+}
+
+.seccion-titulo {
+    margin-bottom: 12px;
+    color: var(--cafe);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 2.3rem;
+}
+
+.seccion-subtitulo {
+    margin-bottom: 35px;
+    color: var(--gris);
+}
+
+/* Tarjetas */
+
+.servicio-card {
+    height: 100%;
+    padding: 28px;
+    border: 1px solid #e6dfd7;
+    background-color: white;
+    transition: 0.2s ease;
+}
+
+    .servicio-card:hover {
+        border-color: var(--beige);
+        transform: translateY(-3px);
+    }
+
+.servicio-numero {
+    margin-bottom: 18px;
+    color: var(--beige);
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.servicio-card h3 {
+    color: var(--cafe);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.5rem;
+}
+
+.servicio-card p {
+    color: var(--gris);
+    line-height: 1.6;
+}
+
+.acceso-card {
+    height: 100%;
+    padding: 24px;
+    background-color: var(--cafe);
+    color: white;
+}
+
+    .acceso-card h3 {
+        color: var(--beige);
+        font-family: Georgia, "Times New Roman", serif;
+    }
+
+    .acceso-card p {
+        color: #e7ded4;
+    }
+
+    .acceso-card .btn {
+        border-color: var(--beige);
+        color: var(--beige);
+    }
+
+        .acceso-card .btn:hover {
+            background-color: var(--beige);
+            color: var(--negro);
+        }
+
+/* Formularios y tablas */
+
+.card {
+    border-radius: 0;
+}
+
+.form-control,
+.form-select {
+    border-color: #d8cfc5;
+    border-radius: 2px;
+}
+
+    .form-control:focus,
+    .form-select:focus {
+        border-color: var(--beige);
+        box-shadow: 0 0 0 0.2rem rgba(201, 163, 106, 0.2);
+    }
+
+.table {
+    background-color: white;
+}
+
+    .table thead th {
+        background-color: var(--cafe);
+        color: white;
+        font-weight: normal;
+    }
+
+/* Login */
+
+.login-page {
+    min-height: calc(100vh - 190px);
+    padding: 55px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--crema);
+}
+
+.login-card {
+    box-sizing: border-box;
+    width: 380px;
+    max-width: 100%;
+    padding: 32px;
+    background-color: white;
+    border: 1px solid #e3d9ce;
+    box-shadow: 0 6px 18px rgba(43, 33, 29, 0.12);
+}
+
+    .login-card h1 {
+        margin-bottom: 8px;
+        color: var(--cafe);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 2rem;
+    }
+
+    .login-card p {
+        color: var(--gris);
+    }
+
+    .login-card .form-label {
+        color: var(--cafe);
+        font-weight: 600;
+    }
+
+    .login-card .form-control {
+        width: 100%;
+        min-height: 42px;
+        padding: 10px 12px;
+    }
+
+    .login-card .btn-accent {
+        width: 100%;
+        margin-top: 8px;
+    }
+
+    .login-card .alert {
+        margin-bottom: 22px;
+        border-radius: 3px;
+    }
+
+/* Detalles */
+
+.card.shadow-sm {
+    max-width: 1050px;
+    margin: 45px auto;
+    border: 1px solid #e3d9ce !important;
+    border-radius: 0;
+    background-color: white;
+    box-shadow: 0 5px 18px rgba(43, 33, 29, 0.08) !important;
+}
+
+    .card.shadow-sm .card-body {
+        padding: 32px;
+    }
+
+    .card.shadow-sm h1 {
+        margin-bottom: 28px;
+        color: var(--cafe);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 2.4rem;
+    }
+
+    .card.shadow-sm dl.row {
+        margin-bottom: 30px;
+    }
+
+    .card.shadow-sm dt {
+        color: var(--cafe);
+        font-weight: 700;
+    }
+
+    .card.shadow-sm dd {
+        margin-bottom: 17px;
+        color: #403b37;
+    }
+
+    .card.shadow-sm .btn {
+        margin-right: 6px;
+    }
+
+/* Pie de página */
+
+.salon-footer {
+    padding: 30px 0;
+    background-color: var(--negro);
+    color: #d8d0c7;
+}
+
+    .salon-footer p {
+        color: white;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 1.4rem;
+    }
+
+    .salon-footer a {
+        color: var(--beige);
+        text-decoration: none;
+    }
+
+        .salon-footer a:hover {
+            text-decoration: underline;
+        }
+
+/* Adaptación para pantallas pequeñas */
+
+@media (max-width: 991px) {
+    .salon-navbar .nav-link {
+        margin: 5px 0;
+    }
+
+    .salon-navbar .btn-accent {
+        margin-top: 12px;
+    }
+
+    .inicio-hero h1 {
+        font-size: 2.7rem;
+    }
+
+    .horario-card {
+        margin-top: 35px;
+    }
+
+    .topbar {
+        display: none;
+    }
+
+    .usuario-menu {
+        align-items: flex-start;
+        flex-direction: column;
+        margin-top: 15px;
+    }
+}
+
+@media (max-width: 600px) {
+    .login-page {
+        padding: 35px 15px;
+    }
+
+    .login-card {
+        padding: 25px;
+    }
+
+    .card.shadow-sm {
+        margin: 25px 15px;
+    }
+
+        .card.shadow-sm .card-body {
+            padding: 23px;
+        }
+
+        .card.shadow-sm h1 {
+            font-size: 2rem;
+        }
+}

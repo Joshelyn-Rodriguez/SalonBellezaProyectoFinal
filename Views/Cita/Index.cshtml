@@ -1,0 +1,120 @@
+@model IEnumerable<SalonBelleza.Models.Cita>
+
+@{
+    ViewData["Title"] = "Citas";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1>Citas</h1>
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger">
+                @TempData["Error"]
+            </div>
+        }
+
+        @if (TempData["Mensaje"] != null)
+        {
+            <div class="alert alert-success">
+                @TempData["Mensaje"]
+            </div>
+        }
+        <p class="text-muted">
+            Administración de citas del salón.
+        </p>
+    </div>
+
+    <a asp-action="Create"
+       class="btn btn-primary">
+        Registrar cita
+    </a>
+</div>
+
+<div class="card shadow-sm border-0">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>Cliente</th>
+                        <th>Servicio</th>
+                        <th>Empleado</th>
+                        <th>Fecha</th>
+                        <th>Hora</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>
+                                @item.Cliente?.NombreCompleto
+                            </td>
+
+                            <td>
+                                @item.Servicio?.Nombre
+                            </td>
+
+                            <td>
+                                @item.Empleado?.NombreCompleto
+                            </td>
+
+                            <td>
+                                @item.Fecha.ToString("dd/MM/yyyy")
+                            </td>
+
+                            <td>
+                                @item.Hora.ToString(@"hh\:mm")
+                            </td>
+
+                            <td>
+                                @if (item.Estado == "Confirmada")
+                                {
+                                    <span class="badge bg-success">
+                                        Confirmada
+                                    </span>
+                                }
+                                else if (item.Estado == "Cancelada")
+                                {
+                                    <span class="badge bg-danger">
+                                        Cancelada
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-warning text-dark">
+                                        @item.Estado
+                                    </span>
+                                }
+                            </td>
+
+                            <td>
+                                <a asp-action="Edit"
+                                   asp-route-id="@item.CitaId"
+                                   class="btn btn-sm btn-outline-primary">
+                                    Editar
+                                </a>
+
+                                <a asp-action="Details"
+                                   asp-route-id="@item.CitaId"
+                                   class="btn btn-sm btn-outline-secondary">
+                                    Detalles
+                                </a>
+
+                                <a asp-action="Delete"
+                                   asp-route-id="@item.CitaId"
+                                   class="btn btn-sm btn-outline-danger">
+                                    Eliminar
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

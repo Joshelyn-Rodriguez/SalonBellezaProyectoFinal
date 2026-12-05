@@ -1,0 +1,216 @@
+@model SalonBelleza.Models.Venta
+
+@{
+    ViewData["Title"] = "Detalle de venta";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="mb-1">Detalle de venta</h1>
+        <p class="text-muted mb-0">
+            Información completa de la venta registrada.
+        </p>
+    </div>
+
+    <a asp-action="Index"
+       class="btn btn-outline-secondary">
+        Volver a ventas
+    </a>
+</div>
+
+<div class="row g-4 mb-4">
+
+    <div class="col-md-6">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-body">
+                <h5 class="card-title">Información del cliente</h5>
+                <hr />
+
+                <p class="mb-2">
+                    <strong>Cliente:</strong>
+                    @(Model.Cliente?.NombreCompleto ?? "Sin cliente")
+                </p>
+
+                <p class="mb-0">
+                    <strong>Identificación:</strong>
+                    @(Model.Cliente?.Identificacion ?? "No disponible")
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-body">
+                <h5 class="card-title">Información de la venta</h5>
+                <hr />
+
+                <p class="mb-2">
+                    <strong>Número:</strong>
+                    Venta #@Model.VentaId
+                </p>
+
+                <p class="mb-2">
+                    <strong>Fecha:</strong>
+                    @Model.Fecha.ToString("dd/MM/yyyy")
+                </p>
+
+                <p class="mb-0">
+                    <strong>Estado:</strong>
+
+                    @if (Model.Estado == "Pagada")
+                    {
+                        <span class="badge bg-success">
+                            Pagada
+                        </span>
+                    }
+                    else if (Model.Estado == "Pago parcial")
+                    {
+                        <span class="badge bg-warning text-dark">
+                            Pago parcial
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary">
+                            @Model.Estado
+                        </span>
+                    }
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm border-0">
+    <div class="card-body">
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="card-title mb-0">
+                Productos y servicios
+            </h5>
+
+            <a asp-controller="DetalleVenta"
+               asp-action="Create"
+               asp-route-ventaId="@Model.VentaId"
+               class="btn btn-primary">
+                Agregar producto o servicio
+            </a>
+        </div>
+
+        @if (Model.Detalles != null && Model.Detalles.Any())
+        {
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Tipo</th>
+                            <th>Descripción</th>
+                            <th>Cantidad</th>
+                            <th>Precio unitario</th>
+                            <th>Subtotal</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var detalle in Model.Detalles)
+                        {
+                            var nombre =
+                                detalle.Producto?.Nombre ??
+                                detalle.Servicio?.Nombre ??
+                                "Sin descripción";
+
+                            var tipo =
+                                detalle.Producto != null
+                                ? "Producto"
+                                : "Servicio";
+
+                            <tr>
+                                <td>
+                                    @if (tipo == "Producto")
+                                    {
+                                        <span class="badge bg-info text-dark">
+                                            Producto
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-primary">
+                                            Servicio
+                                        </span>
+                                    }
+                                </td>
+
+                                <td>@nombre</td>
+
+                                <td>@detalle.Cantidad</td>
+
+                                <td>
+                                    ₡ @detalle.PrecioUnitario.ToString("N2")
+                                </td>
+
+                                <td>
+                                    ₡ @detalle.Subtotal.ToString("N2")
+                                </td>
+
+                                <td>
+                                    <a asp-controller="DetalleVenta"
+                                       asp-action="Edit"
+                                       asp-route-id="@detalle.DetalleVentaId"
+                                       class="btn btn-sm btn-outline-primary">
+                                        Editar
+                                    </a>
+
+                                    <a asp-controller="DetalleVenta"
+                                       asp-action="Delete"
+                                       asp-route-id="@detalle.DetalleVentaId"
+                                       class="btn btn-sm btn-outline-danger">
+                                        Eliminar
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-info">
+                Esta venta todavía no tiene productos ni servicios registrados.
+            </div>
+        }
+
+        <hr />
+
+        <div class="row justify-content-end">
+            <div class="col-md-4">
+                <div class="d-flex justify-content-between mb-2">
+                    <strong>Subtotal:</strong>
+                    <span>₡ @Model.Subtotal.ToString("N2")</span>
+                </div>
+
+                <div class="d-flex justify-content-between fs-5">
+                    <strong>Total:</strong>
+                    <strong>
+                        ₡ @Model.Total.ToString("N2")
+                    </strong>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="mt-4">
+    <a asp-action="Edit"
+       asp-route-id="@Model.VentaId"
+       class="btn btn-outline-primary">
+        Editar venta
+    </a>
+
+    <a asp-action="Index"
+       class="btn btn-secondary">
+        Volver a la lista
+    </a>
+</div>

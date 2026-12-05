@@ -1,0 +1,48 @@
+@model SalonBelleza.Models.Servicio
+
+@{
+    ViewData["Title"] = "Eliminar servicio";
+}
+
+<div class="card shadow-sm border-0">
+    <div class="card-body">
+        <h1 class="text-danger">Eliminar servicio</h1>
+
+        <p>
+            ¿Está segura de que desea eliminar este servicio?
+        </p>
+
+        <dl class="row">
+            <dt class="col-sm-3">Nombre</dt>
+            <dd class="col-sm-9">
+                @Model.Nombre
+            </dd>
+
+            <dt class="col-sm-3">Descripción</dt>
+            <dd class="col-sm-9">
+                @Model.Descripcion
+            </dd>
+
+            <dt class="col-sm-3">Precio</dt>
+            <dd class="col-sm-9">
+                ₡ @Model.Precio.ToString("N2")
+            </dd>
+        </dl>
+
+        <form asp-action="Delete" method="post">
+            <input type="hidden"
+                   name="id"
+                   value="@Model.ServicioId" />
+
+            <button type="submit"
+                    class="btn btn-danger">
+                Confirmar eliminación
+            </button>
+
+            <a asp-action="Index"
+               class="btn btn-secondary">
+                Cancelar
+            </a>
+        </form>
+    </div>
+</div>

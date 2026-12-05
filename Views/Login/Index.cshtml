@@ -1,0 +1,67 @@
+﻿@model SalonBelleza.Models.LoginViewModel
+
+@{
+    ViewData["Title"] = "Iniciar sesión";
+}
+
+<div class="login-page">
+    <div class="login-card">
+
+        <div class="text-center mb-4">
+            <h1>SalonBelleza</h1>
+            <p>Inicia sesión para continuar</p>
+        </div>
+
+        <form asp-action="Index" method="post">
+
+            @if (!ViewData.ModelState.IsValid)
+            {
+                <div asp-validation-summary="All"
+                     class="alert alert-danger">
+                </div>
+            }
+
+            <div class="mb-3">
+                <label asp-for="UsuarioOCorreo"
+                       class="form-label">
+                    Usuario o correo
+                </label>
+
+                <input asp-for="UsuarioOCorreo"
+                       class="form-control"
+                       placeholder="Ingrese su usuario o correo" />
+
+                <span asp-validation-for="UsuarioOCorreo"
+                      class="text-danger">
+                </span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Password"
+                       class="form-label">
+                    Contraseña
+                </label>
+
+                <input asp-for="Password"
+                       class="form-control"
+                       placeholder="Ingrese su contraseña" />
+
+                <span asp-validation-for="Password"
+                      class="text-danger">
+                </span>
+            </div>
+
+            <button type="submit"
+                    class="btn btn-accent w-100">
+                Iniciar sesión
+            </button>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync(
+            "_ValidationScriptsPartial");
+    }
+}

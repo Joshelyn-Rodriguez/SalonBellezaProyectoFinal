@@ -1,0 +1,95 @@
+﻿@model IEnumerable<SalonBelleza.Models.DetalleVenta>
+
+@{
+    ViewData["Title"] = "Detalles de venta";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1>Detalles de venta</h1>
+        <p class="text-muted">
+            Productos y servicios asociados a las ventas.
+        </p>
+    </div>
+
+    <a asp-action="Create"
+       class="btn btn-primary">
+        Agregar detalle
+    </a>
+</div>
+
+<div class="card shadow-sm border-0">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>Venta</th>
+                        <th>Cliente</th>
+                        <th>Producto</th>
+                        <th>Servicio</th>
+                        <th>Cantidad</th>
+                        <th>Precio unitario</th>
+                        <th>Subtotal</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var detalle in Model)
+                    {
+                        <tr>
+                            <td>
+                                Venta #@detalle.VentaId
+                            </td>
+
+                            <td>
+                                @detalle.Venta?.Cliente?.NombreCompleto
+                            </td>
+
+                            <td>
+                                @detalle.Producto?.Nombre
+                            </td>
+
+                            <td>
+                                @detalle.Servicio?.Nombre
+                            </td>
+
+                            <td>
+                                @detalle.Cantidad
+                            </td>
+
+                            <td>
+                                ₡ @detalle.PrecioUnitario.ToString("N2")
+                            </td>
+
+                            <td>
+                                ₡ @detalle.Subtotal.ToString("N2")
+                            </td>
+
+                            <td>
+                                <a asp-action="Edit"
+                                   asp-route-id="@detalle.DetalleVentaId"
+                                   class="btn btn-sm btn-outline-primary">
+                                    Editar
+                                </a>
+
+                                <a asp-action="Details"
+                                   asp-route-id="@detalle.DetalleVentaId"
+                                   class="btn btn-sm btn-outline-secondary">
+                                    Detalles
+                                </a>
+
+                                <a asp-action="Delete"
+                                   asp-route-id="@detalle.DetalleVentaId"
+                                   class="btn btn-sm btn-outline-danger">
+                                    Eliminar
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

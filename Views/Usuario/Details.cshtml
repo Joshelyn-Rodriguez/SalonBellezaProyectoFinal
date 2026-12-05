@@ -1,0 +1,81 @@
+﻿@model SalonBelleza.Models.Usuario
+
+@{
+    ViewData["Title"] = "Detalles del usuario";
+}
+
+<div class="card shadow-sm border-0">
+    <div class="card-body">
+        <h1 class="mb-4">Detalles del usuario</h1>
+
+        <dl class="row">
+            <dt class="col-sm-4">
+                Nombre de usuario
+            </dt>
+            <dd class="col-sm-8">
+                @Model.NombreUsuario
+            </dd>
+
+            <dt class="col-sm-4">
+                Nombre completo
+            </dt>
+            <dd class="col-sm-8">
+                @Model.NombreCompleto
+            </dd>
+
+            <dt class="col-sm-4">
+                Correo
+            </dt>
+            <dd class="col-sm-8">
+                @Model.Correo
+            </dd>
+
+            <dt class="col-sm-4">
+                Rol
+            </dt>
+            <dd class="col-sm-8">
+                @Model.Rol?.Nombre
+            </dd>
+
+            <dt class="col-sm-4">
+                Cliente relacionado
+            </dt>
+            <dd class="col-sm-8">
+                @(Model.Cliente?.NombreCompleto ?? "Ninguno")
+            </dd>
+
+            <dt class="col-sm-4">
+                Estado
+            </dt>
+            <dd class="col-sm-8">
+                @(Model.Activo ? "Activo" : "Inactivo")
+            </dd>
+
+            <dt class="col-sm-4">
+                Fecha de registro
+            </dt>
+            <dd class="col-sm-8">
+                @Model.FechaRegistro.ToString("dd/MM/yyyy HH:mm")
+            </dd>
+
+            <dt class="col-sm-4">
+                Último acceso
+            </dt>
+            <dd class="col-sm-8">
+                @(Model.UltimoAcceso?.ToString("dd/MM/yyyy HH:mm")
+                    ?? "Sin accesos")
+            </dd>
+        </dl>
+
+        <a asp-action="Edit"
+           asp-route-id="@Model.UsuarioId"
+           class="btn btn-primary">
+            Editar
+        </a>
+
+        <a asp-action="Index"
+           class="btn btn-secondary">
+            Volver
+        </a>
+    </div>
+</div>

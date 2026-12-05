@@ -1,0 +1,138 @@
+@model SalonBelleza.Models.Cita
+
+@{
+    ViewData["Title"] = "Editar cita";
+}
+
+<div class="card shadow-sm border-0">
+    <div class="card-body">
+        <h1 class="mb-4">Editar cita</h1>
+
+        <form asp-action="Edit" method="post">
+            <div asp-validation-summary="ModelOnly"
+                 class="alert alert-danger"></div>
+
+            <input type="hidden"
+                   name="id"
+                   value="@Model.CitaId" />
+
+            <input type="hidden"
+                   asp-for="CitaId" />
+
+            <div class="mb-3">
+                <label asp-for="ClienteId" class="form-label">
+                    Cliente
+                </label>
+
+                <select asp-for="ClienteId"
+                        class="form-select"
+                        asp-items="ViewBag.ClienteId">
+                    <option value="">Seleccione un cliente</option>
+                </select>
+
+                <span asp-validation-for="ClienteId"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="ServicioId" class="form-label">
+                    Servicio
+                </label>
+
+                <select asp-for="ServicioId"
+                        class="form-select"
+                        asp-items="ViewBag.ServicioId">
+                    <option value="">Seleccione un servicio</option>
+                </select>
+
+                <span asp-validation-for="ServicioId"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="EmpleadoId" class="form-label">
+                    Empleado
+                </label>
+
+                <select asp-for="EmpleadoId"
+                        class="form-select"
+                        asp-items="ViewBag.EmpleadoId">
+                    <option value="">Seleccione un empleado</option>
+                </select>
+
+                <span asp-validation-for="EmpleadoId"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Fecha" class="form-label">
+                    Fecha
+                </label>
+
+                <input asp-for="Fecha"
+                       type="date"
+                       class="form-control" />
+
+                <span asp-validation-for="Fecha"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Hora" class="form-label">
+                    Hora
+                </label>
+
+                <input asp-for="Hora"
+                       type="time"
+                       class="form-control" />
+
+                <span asp-validation-for="Hora"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Estado" class="form-label">
+                    Estado
+                </label>
+
+                <select asp-for="Estado" class="form-select">
+                    <option value="Pendiente">Pendiente</option>
+                    <option value="Confirmada">Confirmada</option>
+                    <option value="Atendida">Atendida</option>
+                    <option value="Cancelada">Cancelada</option>
+                </select>
+
+                <span asp-validation-for="Estado"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Observaciones" class="form-label">
+                    Observaciones
+                </label>
+
+                <textarea asp-for="Observaciones"
+                          class="form-control"
+                          rows="3"></textarea>
+
+                <span asp-validation-for="Observaciones"
+                      class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Guardar cambios
+            </button>
+
+            <a asp-action="Index"
+               class="btn btn-secondary">
+                Cancelar
+            </a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

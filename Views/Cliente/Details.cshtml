@@ -1,0 +1,59 @@
+@model SalonBelleza.Models.Cliente
+
+@{
+    ViewData["Title"] = "Detalles del cliente";
+}
+
+<div class="card shadow-sm border-0">
+    <div class="card-body">
+        <h1>Detalles del cliente</h1>
+
+        <dl class="row">
+            <dt class="col-sm-3">
+                Nombre completo
+            </dt>
+            <dd class="col-sm-9">
+                @Model.NombreCompleto
+            </dd>
+
+            <dt class="col-sm-3">
+                Identificación
+            </dt>
+            <dd class="col-sm-9">
+                @Model.Identificacion
+            </dd>
+
+            <dt class="col-sm-3">
+                Teléfono
+            </dt>
+            <dd class="col-sm-9">
+                @Model.Telefono
+            </dd>
+
+            <dt class="col-sm-3">
+                Correo
+            </dt>
+            <dd class="col-sm-9">
+                @Model.Correo
+            </dd>
+
+            <dt class="col-sm-3">
+                Observaciones
+            </dt>
+            <dd class="col-sm-9">
+                @(Model.Observaciones ?? "Sin observaciones")
+            </dd>
+        </dl>
+
+        <a asp-action="Edit"
+           asp-route-id="@Model.ClienteId"
+           class="btn btn-primary">
+            Editar
+        </a>
+
+        <a asp-action="Index"
+           class="btn btn-secondary">
+            Volver a clientes
+        </a>
+    </div>
+</div>

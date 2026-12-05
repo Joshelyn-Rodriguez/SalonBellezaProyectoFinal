@@ -1,0 +1,84 @@
+﻿@model SalonBelleza.Models.DetalleVenta
+
+@{
+    ViewData["Title"] = "Editar detalle de venta";
+}
+
+<div class="card shadow-sm border-0">
+    <div class="card-body">
+        <h1 class="mb-4">Editar detalle de venta</h1>
+
+        <form asp-action="Edit" method="post">
+            <div asp-validation-summary="ModelOnly"
+                 class="alert alert-danger"></div>
+
+            <input type="hidden"
+                   name="id"
+                   value="@Model.DetalleVentaId" />
+
+            <input type="hidden"
+                   asp-for="DetalleVentaId" />
+
+            <div class="mb-3">
+                <label asp-for="VentaId" class="form-label">
+                    Venta
+                </label>
+
+                <select asp-for="VentaId"
+                        class="form-select"
+                        asp-items="ViewBag.VentaId">
+                    <option value="">Seleccione una venta</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="ProductoId" class="form-label">
+                    Producto
+                </label>
+
+                <select asp-for="ProductoId"
+                        class="form-select"
+                        asp-items="ViewBag.ProductoId">
+                    <option value="">Seleccione un producto</option>
+                </select>
+            </div>
+
+            <div class="text-center my-3">
+                <strong>O seleccione un servicio</strong>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="ServicioId" class="form-label">
+                    Servicio
+                </label>
+
+                <select asp-for="ServicioId"
+                        class="form-select"
+                        asp-items="ViewBag.ServicioId">
+                    <option value="">Seleccione un servicio</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Cantidad" class="form-label">
+                    Cantidad
+                </label>
+
+                <input asp-for="Cantidad"
+                       type="number"
+                       min="1"
+                       class="form-control" />
+            </div>
+
+            <button type="submit"
+                    class="btn btn-primary">
+                Guardar cambios
+            </button>
+
+            <a asp-action="Index"
+               class="btn btn-secondary">
+                Cancelar
+            </a>
+        </form>
+    </div>
+</div>

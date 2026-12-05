@@ -1,0 +1,103 @@
+﻿@model IEnumerable<SalonBelleza.Models.Cita>
+
+@{
+    ViewData["Title"] = "Mis citas";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1>Mis citas</h1>
+        <p class="text-muted">
+            Consulta y administra tus citas.
+        </p>
+    </div>
+
+    <a asp-action="Create"
+       class="btn btn-primary">
+        Solicitar cita
+    </a>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        Todavía no tienes citas registradas.
+    </div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead>
+                <tr>
+                    <th>Fecha</th>
+                    <th>Hora</th>
+                    <th>Servicio</th>
+                    <th>Colaborador</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var cita in Model)
+                {
+                    <tr>
+                        <td>
+                            @cita.Fecha.ToString("dd/MM/yyyy")
+                        </td>
+
+                        <td>
+                            @cita.Hora.ToString(@"hh\:mm")
+                        </td>
+
+                        <td>
+                            @cita.Servicio?.Nombre
+                        </td>
+
+                        <td>
+                            @cita.Empleado?.NombreCompleto
+                        </td>
+
+                        <td>
+                            @if (cita.Estado == "Cancelada")
+                            {
+                                <span class="badge bg-danger">
+                                    Cancelada
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-warning text-dark">
+                                    @cita.Estado
+                                </span>
+                            }
+                        </td>
+
+                        <td>
+                            <a asp-action="Details"
+                               asp-route-id="@cita.CitaId"
+                               class="btn btn-sm btn-outline-primary">
+                                Detalles
+                            </a>
+
+                            @if (cita.Estado != "Cancelada")
+                            {
+                                <form asp-action="Cancelar"
+                                      asp-route-id="@cita.CitaId"
+                                      method="post"
+                                      class="d-inline">
+
+                                    <button type="submit"
+                                            class="btn btn-sm btn-outline-danger">
+                                        Cancelar
+                                    </button>
+                                </form>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

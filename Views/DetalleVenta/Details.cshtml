@@ -1,0 +1,59 @@
+﻿@model SalonBelleza.Models.DetalleVenta
+
+@{
+    ViewData["Title"] = "Detalles del detalle de venta";
+}
+
+<div class="card shadow-sm border-0">
+    <div class="card-body">
+        <h1 class="mb-4">Detalle de venta</h1>
+
+        <dl class="row">
+            <dt class="col-sm-3">Venta</dt>
+            <dd class="col-sm-9">
+                Venta #@Model.VentaId
+            </dd>
+
+            <dt class="col-sm-3">Cliente</dt>
+            <dd class="col-sm-9">
+                @Model.Venta?.Cliente?.NombreCompleto
+            </dd>
+
+            <dt class="col-sm-3">Producto</dt>
+            <dd class="col-sm-9">
+                @(Model.Producto?.Nombre ?? "No aplica")
+            </dd>
+
+            <dt class="col-sm-3">Servicio</dt>
+            <dd class="col-sm-9">
+                @(Model.Servicio?.Nombre ?? "No aplica")
+            </dd>
+
+            <dt class="col-sm-3">Cantidad</dt>
+            <dd class="col-sm-9">
+                @Model.Cantidad
+            </dd>
+
+            <dt class="col-sm-3">Precio unitario</dt>
+            <dd class="col-sm-9">
+                ₡ @Model.PrecioUnitario.ToString("N2")
+            </dd>
+
+            <dt class="col-sm-3">Subtotal</dt>
+            <dd class="col-sm-9">
+                ₡ @Model.Subtotal.ToString("N2")
+            </dd>
+        </dl>
+
+        <a asp-action="Edit"
+           asp-route-id="@Model.DetalleVentaId"
+           class="btn btn-primary">
+            Editar
+        </a>
+
+        <a asp-action="Index"
+           class="btn btn-secondary">
+            Volver
+        </a>
+    </div>
+</div>

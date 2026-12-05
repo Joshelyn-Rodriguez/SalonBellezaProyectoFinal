@@ -1,0 +1,70 @@
+@model SalonBelleza.Models.Pago
+
+@{
+    ViewData["Title"] = "Detalles del pago";
+}
+
+<div class="card shadow-sm border-0">
+    <div class="card-body">
+        <h1>Detalles del pago</h1>
+
+        <dl class="row">
+            <dt class="col-sm-3">
+                Venta
+            </dt>
+            <dd class="col-sm-9">
+                @if (Model.Venta != null)
+                {
+                    <span>
+                        Venta #@Model.VentaId
+                        -
+                        @(Model.Venta.Cliente?.NombreCompleto ?? "Sin cliente")
+                    </span>
+                }
+                else
+                {
+                    <span>Venta no disponible</span>
+                }
+            </dd>
+
+            <dt class="col-sm-3">
+                Monto
+            </dt>
+            <dd class="col-sm-9">
+                ₡ @Model.Monto.ToString("N2")
+            </dd>
+
+            <dt class="col-sm-3">
+                Fecha
+            </dt>
+            <dd class="col-sm-9">
+                @Model.Fecha.ToString("dd/MM/yyyy")
+            </dd>
+
+            <dt class="col-sm-3">
+                Método de pago
+            </dt>
+            <dd class="col-sm-9">
+                @Model.MetodoPago
+            </dd>
+
+            <dt class="col-sm-3">
+                Estado
+            </dt>
+            <dd class="col-sm-9">
+                @Model.Estado
+            </dd>
+        </dl>
+
+        <a asp-action="Edit"
+           asp-route-id="@Model.PagoId"
+           class="btn btn-primary">
+            Editar
+        </a>
+
+        <a asp-action="Index"
+           class="btn btn-secondary">
+            Volver a pagos
+        </a>
+    </div>
+</div>

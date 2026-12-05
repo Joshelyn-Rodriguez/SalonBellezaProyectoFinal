@@ -1,0 +1,119 @@
+@model IEnumerable<SalonBelleza.Models.Servicio>
+
+@{
+    ViewData["Title"] = "Servicios";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1>Servicios</h1>
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger">
+                @TempData["Error"]
+            </div>
+        }
+
+        @if (TempData["Mensaje"] != null)
+        {
+            <div class="alert alert-success">
+                @TempData["Mensaje"]
+            </div>
+        }
+        <p class="text-muted">
+            Administración de los servicios ofrecidos por el salón.
+        </p>
+    </div>
+
+    <a asp-action="Create"
+       class="btn btn-primary">
+        Registrar servicio
+    </a>
+</div>
+
+<form asp-action="Index"
+      method="get"
+      class="row g-2 mb-4">
+
+    <div class="col-md-8">
+        <input name="buscar"
+               value="@ViewBag.Buscar"
+               class="form-control"
+               placeholder="Buscar servicio por nombre o descripción" />
+    </div>
+
+    <div class="col-md-2">
+        <button type="submit"
+                class="btn btn-primary w-100">
+            Buscar
+        </button>
+    </div>
+
+    <div class="col-md-2">
+        <a asp-action="Index"
+           class="btn btn-secondary w-100">
+            Limpiar
+        </a>
+    </div>
+</form>
+
+<div class="card shadow-sm border-0">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Descripción</th>
+                        <th>Duración</th>
+                        <th>Precio</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var servicio in Model)
+                    {
+                        <tr>
+                            <td>
+                                @servicio.Nombre
+                            </td>
+
+                            <td>
+                                @servicio.Descripcion
+                            </td>
+
+                            <td>
+                                @servicio.DuracionMinutos minutos
+                            </td>
+
+                            <td>
+                                ₡ @servicio.Precio.ToString("N2")
+                            </td>
+
+                            <td>
+                                <a asp-action="Edit"
+                                   asp-route-id="@servicio.ServicioId"
+                                   class="btn btn-sm btn-outline-primary">
+                                    Editar
+                                </a>
+
+                                <a asp-action="Details"
+                                   asp-route-id="@servicio.ServicioId"
+                                   class="btn btn-sm btn-outline-secondary">
+                                    Detalles
+                                </a>
+
+                                <a asp-action="Delete"
+                                   asp-route-id="@servicio.ServicioId"
+                                   class="btn btn-sm btn-outline-danger">
+                                    Eliminar
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

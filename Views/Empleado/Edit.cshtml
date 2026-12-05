@@ -1,0 +1,100 @@
+@model SalonBelleza.Models.Empleado
+
+@{
+    ViewData["Title"] = "Editar empleado";
+}
+
+<div class="card shadow-sm border-0">
+    <div class="card-body">
+        <h1 class="mb-4">Editar empleado</h1>
+
+        <form asp-action="Edit" method="post">
+            <div asp-validation-summary="ModelOnly"
+                 class="alert alert-danger"></div>
+
+            <input type="hidden"
+                   name="id"
+                   value="@Model.EmpleadoId" />
+
+            <input type="hidden"
+                   asp-for="EmpleadoId" />
+
+            <div class="mb-3">
+                <label asp-for="NombreCompleto" class="form-label">
+                    Nombre completo
+                </label>
+
+                <input asp-for="NombreCompleto"
+                       class="form-control" />
+
+                <span asp-validation-for="NombreCompleto"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Identificacion" class="form-label">
+                    Identificación
+                </label>
+
+                <input asp-for="Identificacion"
+                       class="form-control" />
+
+                <span asp-validation-for="Identificacion"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Telefono" class="form-label">
+                    Teléfono
+                </label>
+
+                <input asp-for="Telefono"
+                       class="form-control" />
+
+                <span asp-validation-for="Telefono"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Correo" class="form-label">
+                    Correo electrónico
+                </label>
+
+                <input asp-for="Correo"
+                       type="email"
+                       class="form-control" />
+
+                <span asp-validation-for="Correo"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Puesto" class="form-label">
+                    Puesto
+                </label>
+
+                <input asp-for="Puesto"
+                       class="form-control" />
+
+                <span asp-validation-for="Puesto"
+                      class="text-danger"></span>
+            </div>
+
+            <button type="submit"
+                    class="btn btn-primary">
+                Guardar cambios
+            </button>
+
+            <a asp-action="Index"
+               class="btn btn-secondary">
+                Cancelar
+            </a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
